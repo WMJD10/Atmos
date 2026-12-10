@@ -17,3 +17,8 @@ desktop.ini
 .env
 .env.*
 !.env.example
+
+# Node and build artifacts
+node_modules/
+dist/
+*.tsbuildinfo

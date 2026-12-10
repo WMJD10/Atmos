@@ -55,36 +55,50 @@ Atmos/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
-├── data/
-│   └── world-cities.csv
+├── public/
+│   ├── data/
+│   │   └── world-cities.csv
+│   ├── icons/
+│   └── sw.js
+├── src/
+│   ├── main.ts
+│   └── styles/
+│       └── style.css
 ├── JS/
 │   ├── api.js
 │   └── app.js
 ├── index.html
-├── style.css
-└── sw.js
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
 - `index.html` — Dashboard markup, loading and error screens, and creator links.
-- `style.css` — Visual theme, responsive layouts, card styles, and animations.
-- `JS/api.js` — Open-Meteo requests, weather data mapping, and saved location handling.
-- `JS/app.js` — Search, favorites, unit switching, and dashboard updates.
-- `data/world-cities.csv` — Local city database used by search.
-- `sw.js` — Service Worker installation, cache versioning, and network-first local resource handling.
+- `src/styles/style.css` — Visual theme, responsive layouts, card styles, and animations.
+- `src/main.ts` — Vite entry point; it currently loads the shared stylesheet while the JavaScript modules are migrated.
+- `JS/api.js` — Current Open-Meteo requests, weather data mapping, and saved location handling during migration.
+- `JS/app.js` — Current search, favorites, unit switching, and dashboard updates during migration.
+- `public/data/world-cities.csv` — Local city database used by search.
+- `public/sw.js` — Service Worker installation, cache versioning, and network-first local resource handling.
+- `package.json` — Local development, type-checking, linting, formatting, and production build scripts.
+- `tsconfig.json` — TypeScript project references and strict compiler configuration.
+- `vite.config.ts` — Vite configuration, including the GitHub Pages base path.
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow.
 
 There is no `data.js`: startup weather is fetched from the API rather than initialized from mock values.
 
 ## Run locally
 
-Requirements: a modern browser and a local web server. No package installation or API key is required.
+Requirements: Node.js, npm, and a modern browser. No API key is required.
 
 1. Clone or download this repository.
 2. Open the project folder in an editor.
-3. Start a local server, such as the VS Code Live Server extension.
-4. Open the server's local URL in a browser.
+3. Install the local development dependencies with `npm install`.
+4. Start the Vite development server with `npm run dev`.
+5. Open the displayed local URL in a browser.
 
-Do not open `index.html` using the `file://` protocol. Service Workers require a secure context such as `localhost` or HTTPS.
+Do not open `index.html` using the `file://` protocol. Vite and Service Workers require a secure context such as `localhost` or HTTPS.
 
 ## Offline behavior
 

@@ -52,6 +52,7 @@ export interface HourlyWeather {
   time: string;
   temperature: number;
   icon: WeatherIconName;
+  condition: string;
   rainChance: number;
 }
 

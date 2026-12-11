@@ -165,6 +165,7 @@ function getHourlyForecast(
       return {
         time: index === 0 ? "Now" : formatLocalTime(time),
         temperature: data.hourly.temperature_2m[hourIndex],
+        condition: getWeatherCondition(data.hourly.weather_code[hourIndex]),
         icon: getWeatherIcon(
           data.hourly.weather_code[hourIndex],
           data.hourly.is_day[hourIndex],

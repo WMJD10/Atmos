@@ -2,7 +2,7 @@
 
 **Designed for calm, everyday planning.**
 
-Atmos is a responsive weather dashboard built with HTML, CSS, and vanilla JavaScript. It uses the Open-Meteo Forecast API to show current conditions, forecasts, and weather metrics for cities around the world.
+Atmos is a responsive weather dashboard built with HTML, CSS, TypeScript, and vanilla DOM APIs. It uses the Open-Meteo Forecast API to show current conditions, forecasts, and weather metrics for cities around the world.
 
 ## Features
 
@@ -34,7 +34,8 @@ The default Erbil coordinates match Erbil's entry in the city database, so openi
 |---|---|
 | HTML5 | Page structure |
 | CSS3 | Layout, responsive styling, and animation |
-| Vanilla JavaScript | UI behavior, weather data handling, and search |
+| TypeScript | Typed UI behavior, weather data handling, and search |
+| Vanilla DOM APIs | Direct browser interaction without a framework |
 | Open-Meteo Forecast API | Current weather and forecasts |
 | Fuse.js | Fuzzy city search |
 | Papa Parse | CSV parsing |
@@ -62,11 +63,29 @@ Atmos/
 │   └── sw.js
 ├── src/
 │   ├── main.ts
+│   ├── types/
+│   │   ├── city.ts
+│   │   ├── location.ts
+│   │   ├── vendor.d.ts
+│   │   └── weather.ts
+│   ├── services/
+│   │   ├── cities-service.ts
+│   │   ├── storage-service.ts
+│   │   ├── weather-api.ts
+│   │   └── weather-controller.ts
+│   ├── ui/
+│   │   ├── chart-ui.ts
+│   │   ├── favorites-ui.ts
+│   │   ├── forecast-ui.ts
+│   │   ├── status-ui.ts
+│   │   └── weather-ui.ts
+│   ├── utils/
+│   │   ├── date-formatting.ts
+│   │   ├── search.ts
+│   │   ├── temperature.ts
+│   │   └── weather-codes.ts
 │   └── styles/
 │       └── style.css
-├── JS/
-│   ├── api.js
-│   └── app.js
 ├── index.html
 ├── package.json
 ├── tsconfig.json
@@ -76,9 +95,11 @@ Atmos/
 
 - `index.html` — Dashboard markup, loading and error screens, and creator links.
 - `src/styles/style.css` — Visual theme, responsive layouts, card styles, and animations.
-- `src/main.ts` — Vite entry point; it currently loads the shared stylesheet while the JavaScript modules are migrated.
-- `JS/api.js` — Current Open-Meteo requests, weather data mapping, and saved location handling during migration.
-- `JS/app.js` — Current search, favorites, unit switching, and dashboard updates during migration.
+- `src/main.ts` — TypeScript composition root that connects services, UI modules, and application events.
+- `src/types/` — Domain and vendor types used across the application.
+- `src/services/` — Weather API, city database, storage, and weather-loading coordination.
+- `src/ui/` — Typed DOM rendering and interaction modules.
+- `src/utils/` — Temperature, date, weather-code, and search helpers.
 - `public/data/world-cities.csv` — Local city database used by search.
 - `public/sw.js` — Service Worker installation, cache versioning, and network-first local resource handling.
 - `package.json` — Local development, type-checking, linting, formatting, and production build scripts.
@@ -86,7 +107,7 @@ Atmos/
 - `vite.config.ts` — Vite configuration, including the GitHub Pages base path.
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow.
 
-There is no `data.js`: startup weather is fetched from the API rather than initialized from mock values.
+There is no legacy JavaScript application folder: startup weather is fetched from the API rather than initialized from mock values.
 
 ## Run locally
 

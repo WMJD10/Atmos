@@ -55,9 +55,7 @@ const retryWeatherButton = getRequiredElement<HTMLButtonElement>("#retry-weather
 const searchForm = getRequiredElement<HTMLFormElement>("#search-form");
 const citySearchInput = getRequiredElement<HTMLInputElement>("#city-search");
 const cityResultsList = getRequiredElement<HTMLElement>("#city-results");
-const saveSearchCityButton = getRequiredElement<HTMLButtonElement>(
-  "#save-search-city",
-);
+const saveSearchCityButton = getRequiredElement<HTMLButtonElement>("#save-search-city");
 const openFavoritesButton = getRequiredElement<HTMLButtonElement>("#open-favorites");
 const favoritesBackdrop = getRequiredElement<HTMLElement>("#favorites-backdrop");
 
@@ -207,10 +205,7 @@ saveSearchCityButton.addEventListener("click", async () => {
 
   if (saved) {
     saveSearchCityButton.classList.add("just-saved");
-    window.setTimeout(
-      () => saveSearchCityButton.classList.remove("just-saved"),
-      450,
-    );
+    window.setTimeout(() => saveSearchCityButton.classList.remove("just-saved"), 450);
   }
 });
 

@@ -16,9 +16,7 @@ describe("chart trend points", () => {
   });
 
   it("centers a single trend point", () => {
-    expect(getTrendPoints([trendPoint(20)])).toEqual([
-      { x: 350, y: 100, temperature: 20 },
-    ]);
+    expect(getTrendPoints([trendPoint(20)])).toEqual([{ x: 350, y: 100, temperature: 20 }]);
   });
 
   it("maps low and high temperatures to chart boundaries", () => {

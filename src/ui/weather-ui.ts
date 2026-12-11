@@ -1,39 +1,18 @@
 import type { WeatherData } from "../types/weather";
-import {
-  convertTemperature,
-  type TemperatureUnit,
-} from "../utils/temperature";
+import { convertTemperature, type TemperatureUnit } from "../utils/temperature";
 
 export interface WeatherUi {
-  updateCurrentTemperature: (
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ) => void;
+  updateCurrentTemperature: (weatherData: WeatherData, unit: TemperatureUnit) => void;
   updateWeatherDate: (weatherData: WeatherData) => void;
 }
 
 export function createWeatherUi(documentRoot: Document = document): WeatherUi {
   const cityName = getRequiredElement<HTMLElement>(documentRoot, ".city-name");
-  const weatherCondition = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".weather-condition",
-  );
-  const weatherIcon = getRequiredElement<HTMLImageElement>(
-    documentRoot,
-    ".weather-emoji",
-  );
-  const weatherDate = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".weather-date",
-  );
-  const currentTemperature = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".temperature",
-  );
-  const feelsLike = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".feels-like",
-  );
+  const weatherCondition = getRequiredElement<HTMLElement>(documentRoot, ".weather-condition");
+  const weatherIcon = getRequiredElement<HTMLImageElement>(documentRoot, ".weather-emoji");
+  const weatherDate = getRequiredElement<HTMLElement>(documentRoot, ".weather-date");
+  const currentTemperature = getRequiredElement<HTMLElement>(documentRoot, ".temperature");
+  const feelsLike = getRequiredElement<HTMLElement>(documentRoot, ".feels-like");
   const highTemperature = getRequiredElement<HTMLElement>(
     documentRoot,
     ".temperature-range span:first-child",
@@ -44,19 +23,14 @@ export function createWeatherUi(documentRoot: Document = document): WeatherUi {
   );
   const currentTemperatureValue = getRequiredTextNode(currentTemperature);
 
-  function updateCurrentTemperature(
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ): void {
+  function updateCurrentTemperature(weatherData: WeatherData, unit: TemperatureUnit): void {
     cityName.textContent = `${weatherData.city}, ${weatherData.country}`;
     weatherCondition.textContent = weatherData.condition;
     weatherIcon.src = getWeatherIconUrl(weatherData.current.icon);
     weatherIcon.alt = weatherData.condition;
 
     const current = weatherData.current;
-    currentTemperatureValue.textContent = String(
-      convertTemperature(current.temperature, unit),
-    );
+    currentTemperatureValue.textContent = String(convertTemperature(current.temperature, unit));
     feelsLike.textContent = `Feels like ${convertTemperature(current.feelsLike, unit)}°`;
     highTemperature.textContent = ` H: ${convertTemperature(current.high, unit)}°`;
     lowTemperature.textContent = `L: ${convertTemperature(current.low, unit)}°`;
@@ -78,10 +52,7 @@ function getWeatherIconUrl(icon: WeatherData["current"]["icon"]): string {
   return `https://cdn.meteocons.com/3.0.0-next.10/svg/fill/${icon}.svg`;
 }
 
-function getRequiredElement<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T {
+function getRequiredElement<T extends Element>(documentRoot: Document, selector: string): T {
   const element = documentRoot.querySelector<T>(selector);
 
   if (!element) {

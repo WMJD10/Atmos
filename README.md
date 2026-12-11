@@ -30,17 +30,17 @@ The default Erbil coordinates match Erbil's entry in the city database, so openi
 
 ## Technology
 
-| Technology | Use |
-|---|---|
-| HTML5 | Page structure |
-| CSS3 | Layout, responsive styling, and animation |
-| TypeScript | Typed UI behavior, weather data handling, and search |
-| Vanilla DOM APIs | Direct browser interaction without a framework |
-| Open-Meteo Forecast API | Current weather and forecasts |
-| Fuse.js | Fuzzy city search |
-| Papa Parse | CSV parsing |
-| Meteocons | Weather icons |
-| Service Worker | Caching core local resources for offline access |
+| Technology              | Use                                                  |
+| ----------------------- | ---------------------------------------------------- |
+| HTML5                   | Page structure                                       |
+| CSS3                    | Layout, responsive styling, and animation            |
+| TypeScript              | Typed UI behavior, weather data handling, and search |
+| Vanilla DOM APIs        | Direct browser interaction without a framework       |
+| Open-Meteo Forecast API | Current weather and forecasts                        |
+| Fuse.js                 | Fuzzy city search                                    |
+| Papa Parse              | CSV parsing                                          |
+| Meteocons               | Weather icons                                        |
+| Service Worker          | Caching core local resources for offline access      |
 
 External resources:
 

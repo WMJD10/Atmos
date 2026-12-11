@@ -1,10 +1,6 @@
 import type { Location } from "../types/location";
 import type { WeatherData } from "../types/weather";
-import {
-  defaultLocation,
-  readSavedLocation,
-  writeStoredValue,
-} from "./storage-service";
+import { defaultLocation, readSavedLocation, writeStoredValue } from "./storage-service";
 import { buildWeatherData, getWeatherData } from "./weather-api";
 
 export type WeatherErrorReason = "offline" | "error";
@@ -20,15 +16,10 @@ export interface WeatherControllerCallbacks {
 export interface WeatherController {
   readonly activeLocation: Location;
   readonly weatherData: WeatherData | null;
-  loadCityWeather: (
-    location: Location,
-    options?: { persistLocation?: boolean },
-  ) => Promise<void>;
+  loadCityWeather: (location: Location, options?: { persistLocation?: boolean }) => Promise<void>;
 }
 
-export function createWeatherController(
-  callbacks: WeatherControllerCallbacks,
-): WeatherController {
+export function createWeatherController(callbacks: WeatherControllerCallbacks): WeatherController {
   let activeLocation = readSavedLocation() ?? defaultLocation;
   let weatherData: WeatherData | null = null;
   let weatherRequestId = 0;

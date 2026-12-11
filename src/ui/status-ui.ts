@@ -42,13 +42,9 @@ export function createStatusUi(documentRoot: Document = document): StatusUi {
 
     const isOffline = reason === "offline" || !navigator.onLine;
 
-    errorEyebrow.textContent = isOffline
-      ? "YOU ARE OFFLINE"
-      : "WEATHER UNAVAILABLE";
+    errorEyebrow.textContent = isOffline ? "YOU ARE OFFLINE" : "WEATHER UNAVAILABLE";
 
-    errorTitle.textContent = isOffline
-      ? "The sky is out of reach"
-      : "The forecast took a pause";
+    errorTitle.textContent = isOffline ? "The sky is out of reach" : "The forecast took a pause";
 
     errorMessage.textContent = isOffline
       ? "Atmos needs an internet connection to refresh the forecast."
@@ -63,10 +59,7 @@ export function createStatusUi(documentRoot: Document = document): StatusUi {
   };
 }
 
-function getRequiredElement<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T {
+function getRequiredElement<T extends Element>(documentRoot: Document, selector: string): T {
   const element = documentRoot.querySelector<T>(selector);
 
   if (!element) {

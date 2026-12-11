@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  formatDaylightDuration,
-  formatLocalTime,
-  formatWeekday,
-} from "./date-formatting";
+import { formatDaylightDuration, formatLocalTime, formatWeekday } from "./date-formatting";
 
 describe("date formatting", () => {
   it("formats a local time and handles missing time values", () => {

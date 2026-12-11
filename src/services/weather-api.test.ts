@@ -35,10 +35,7 @@ const weatherResponse: OpenMeteoResponse = {
     is_day: Array.from({ length: 12 }, () => 1),
   },
   daily: {
-    time: Array.from(
-      { length: 7 },
-      (_, index) => `2026-12-${String(index + 11).padStart(2, "0")}`,
-    ),
+    time: Array.from({ length: 7 }, (_, index) => `2026-12-${String(index + 11).padStart(2, "0")}`),
     weather_code: Array.from({ length: 7 }, () => 0),
     temperature_2m_max: Array.from({ length: 7 }, (_, index) => 25 + index),
     temperature_2m_min: Array.from({ length: 7 }, (_, index) => 15 + index),

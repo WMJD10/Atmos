@@ -1,3 +1,5 @@
+import Fuse from "fuse.js";
+import Papa from "papaparse";
 import type { CityRecord } from "../types/city";
 import { countryAliases, getLevenshteinDistance } from "../utils/search";
 
@@ -53,16 +55,14 @@ export function createCitiesService(): CitiesService {
     const countryMatch = countrySearch
       .search(query)
       .find((result) => result.item.name.toLowerCase() === normalizedQuery);
-    const countryCode =
-      countryMatch?.item.code ?? countryAliases.get(normalizedQuery);
+    const countryCode = countryMatch?.item.code ?? countryAliases.get(normalizedQuery);
 
     if (countryCode) {
       return cities
         .filter((city) => city.country_code === countryCode)
         .sort((first, second) => {
           const capitalDifference =
-            Number(second.feature_code === "PPLC") -
-            Number(first.feature_code === "PPLC");
+            Number(second.feature_code === "PPLC") - Number(first.feature_code === "PPLC");
 
           if (capitalDifference !== 0) return capitalDifference;
           return second.population - first.population;
@@ -95,14 +95,11 @@ async function loadCitiesDatabase(): Promise<CityRecord[]> {
       throw new Error(`HTTP error: ${response.status}`);
     }
 
-    const parsedData = Papa.parse<unknown>(
-      await response.text(),
-      {
-        header: true,
-        dynamicTyping: true,
-        skipEmptyLines: true,
-      },
-    );
+    const parsedData = Papa.parse<unknown>(await response.text(), {
+      header: true,
+      dynamicTyping: true,
+      skipEmptyLines: true,
+    });
 
     if (parsedData.errors.length > 0) {
       console.warn("CSV parsing warnings:", parsedData.errors);

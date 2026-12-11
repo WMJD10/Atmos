@@ -1,9 +1,6 @@
 export type TemperatureUnit = "C" | "F";
 
-export function convertTemperature(
-  celsius: number,
-  unit: TemperatureUnit,
-): number {
+export function convertTemperature(celsius: number, unit: TemperatureUnit): number {
   if (unit === "C") {
     return celsius;
   }

@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  countryAliases,
-  getCitySearchVariants,
-  getLevenshteinDistance,
-} from "./search";
+import { countryAliases, getCitySearchVariants, getLevenshteinDistance } from "./search";
 
 describe("search utilities", () => {
   it("calculates Levenshtein distance", () => {

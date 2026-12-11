@@ -1,670 +1,610 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d19" />
 
-   <head>
+    <title>Atmos | Weather Dashboard &amp; City Forecasts</title>
+    <meta
+      name="description"
+      content="Check current weather, hourly and 7-day forecasts, and conditions for cities worldwide with Atmos, a calm, responsive weather dashboard."
+    />
+    <link rel="canonical" href="https://wmjd10.github.io/Atmos/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atmos" />
+    <meta property="og:title" content="Atmos | Weather Dashboard &amp; City Forecasts" />
+    <meta
+      property="og:description"
+      content="Check current weather, hourly and 7-day forecasts, and conditions for cities worldwide with Atmos."
+    />
+    <meta property="og:url" content="https://wmjd10.github.io/Atmos/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
 
-      <meta charset="UTF-8">
-      <meta name="viewport" 
-      content="width=device-width, initial-scale=1.0">
-      <meta name="theme-color"
-      content="#080d19">
-      
-      <title>Atmos | Weather Dashboard &amp; City Forecasts</title>
-      <meta name="description" content="Check current weather, hourly and 7-day forecasts, and conditions for cities worldwide with Atmos, a calm, responsive weather dashboard.">
-      <link rel="canonical" href="https://wmjd10.github.io/Atmos/">
-      <meta property="og:type" content="website">
-      <meta property="og:site_name" content="Atmos">
-      <meta property="og:title" content="Atmos | Weather Dashboard &amp; City Forecasts">
-      <meta property="og:description" content="Check current weather, hourly and 7-day forecasts, and conditions for cities worldwide with Atmos.">
-      <meta property="og:url" content="https://wmjd10.github.io/Atmos/">
-      <meta name="twitter:card" content="summary">
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/7.1.0/fuse.min.js" defer></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
-      <script type="module" src="/src/main.ts"></script>
-
-   </head>
-
-   <body>
-
-      <div class="app-status" id="app-status" hidden>
-         <div class="status-panel status-panel-loading" id="loading-state" role="status" aria-live="polite">
-            <span class="sr-only">Loading weather dashboard</span>
-            <div class="dashboard-skeleton" aria-hidden="true">
-               <div class="skeleton-header">
-                  <span class="skeleton-brand"></span>
-                  <span class="skeleton-search"></span>
-                  <span class="skeleton-units"></span>
-               </div>
-               <div class="skeleton-top-grid">
-                  <div class="skeleton-current-card">
-                     <span class="skeleton-shape skeleton-location"></span>
-                     <span class="skeleton-shape skeleton-date"></span>
-                     <span class="skeleton-shape skeleton-condition"></span>
-                     <span class="skeleton-shape skeleton-temperature"></span>
-                     <span class="skeleton-shape skeleton-feels"></span>
-                     <span class="skeleton-shape skeleton-weather-icon"></span>
-                  </div>
-                  <div class="skeleton-sun-card">
-                     <span class="skeleton-shape skeleton-title"></span>
-                     <span class="skeleton-shape skeleton-sun-row"></span>
-                     <span class="skeleton-shape skeleton-sun-row"></span>
-                     <span class="skeleton-shape skeleton-sun-bottom"></span>
-                  </div>
-               </div>
-               <div class="skeleton-metrics">
-                  <span class="skeleton-metric"></span><span class="skeleton-metric"></span>
-                  <span class="skeleton-metric"></span><span class="skeleton-metric"></span>
-               </div>
-               <div class="skeleton-section skeleton-hourly">
-                  <span class="skeleton-shape skeleton-title"></span>
-                  <div class="skeleton-hourly-grid">
-                     <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                  </div>
-               </div>
-               <div class="skeleton-section skeleton-weekly">
-                  <span class="skeleton-shape skeleton-title"></span>
-                  <div class="skeleton-weekly-rows">
-                     <span></span><span></span><span></span><span></span><span></span>
-                  </div>
-               </div>
-               <div class="skeleton-section skeleton-chart">
-                  <span class="skeleton-shape skeleton-title"></span>
-                  <span class="skeleton-chart-curve"></span>
-               </div>
+  <body>
+    <div class="app-status" id="app-status" hidden>
+      <div
+        class="status-panel status-panel-loading"
+        id="loading-state"
+        role="status"
+        aria-live="polite"
+      >
+        <span class="sr-only">Loading weather dashboard</span>
+        <div class="dashboard-skeleton" aria-hidden="true">
+          <div class="skeleton-header">
+            <span class="skeleton-brand"></span>
+            <span class="skeleton-search"></span>
+            <span class="skeleton-units"></span>
+          </div>
+          <div class="skeleton-top-grid">
+            <div class="skeleton-current-card">
+              <span class="skeleton-shape skeleton-location"></span>
+              <span class="skeleton-shape skeleton-date"></span>
+              <span class="skeleton-shape skeleton-condition"></span>
+              <span class="skeleton-shape skeleton-temperature"></span>
+              <span class="skeleton-shape skeleton-feels"></span>
+              <span class="skeleton-shape skeleton-weather-icon"></span>
             </div>
-         </div>
+            <div class="skeleton-sun-card">
+              <span class="skeleton-shape skeleton-title"></span>
+              <span class="skeleton-shape skeleton-sun-row"></span>
+              <span class="skeleton-shape skeleton-sun-row"></span>
+              <span class="skeleton-shape skeleton-sun-bottom"></span>
+            </div>
+          </div>
+          <div class="skeleton-metrics">
+            <span class="skeleton-metric"></span><span class="skeleton-metric"></span>
+            <span class="skeleton-metric"></span><span class="skeleton-metric"></span>
+          </div>
+          <div class="skeleton-section skeleton-hourly">
+            <span class="skeleton-shape skeleton-title"></span>
+            <div class="skeleton-hourly-grid">
+              <span></span><span></span><span></span><span></span><span></span><span></span
+              ><span></span>
+            </div>
+          </div>
+          <div class="skeleton-section skeleton-weekly">
+            <span class="skeleton-shape skeleton-title"></span>
+            <div class="skeleton-weekly-rows">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="skeleton-section skeleton-chart">
+            <span class="skeleton-shape skeleton-title"></span>
+            <span class="skeleton-chart-curve"></span>
+          </div>
+        </div>
+      </div>
 
-         <div class="status-panel status-panel-error" id="error-state" role="alert" hidden>
-            <svg class="offline-illustration" viewBox="0 0 240 180" role="img" aria-labelledby="offline-illustration-title offline-illustration-description">
-               <title id="offline-illustration-title">A cloud resting under a moon</title>
-               <desc id="offline-illustration-description">A calm illustration representing a temporary connection problem.</desc>
-               <circle class="illustration-moon" cx="174" cy="45" r="23"></circle>
-               <path class="illustration-moon-cut" d="M185 29a23 23 0 1 0 0 32 21 21 0 0 1 0-32Z"></path>
-               <path class="illustration-cloud" d="M47 119h126a22 22 0 0 0 0-44 34 34 0 0 0-65-9 28 28 0 0 0-61 15 19 19 0 0 0 0 38Z"></path>
-               <path class="illustration-rain" d="m83 137-7 13m39-13-7 13m39-13-7 13"></path>
-               <circle class="illustration-star" cx="45" cy="42" r="3"></circle>
-               <circle class="illustration-star" cx="86" cy="30" r="2"></circle>
-               <circle class="illustration-star" cx="211" cy="91" r="3"></circle>
+      <div class="status-panel status-panel-error" id="error-state" role="alert" hidden>
+        <svg
+          class="offline-illustration"
+          viewBox="0 0 240 180"
+          role="img"
+          aria-labelledby="offline-illustration-title offline-illustration-description"
+        >
+          <title id="offline-illustration-title">A cloud resting under a moon</title>
+          <desc id="offline-illustration-description">
+            A calm illustration representing a temporary connection problem.
+          </desc>
+          <circle class="illustration-moon" cx="174" cy="45" r="23"></circle>
+          <path class="illustration-moon-cut" d="M185 29a23 23 0 1 0 0 32 21 21 0 0 1 0-32Z"></path>
+          <path
+            class="illustration-cloud"
+            d="M47 119h126a22 22 0 0 0 0-44 34 34 0 0 0-65-9 28 28 0 0 0-61 15 19 19 0 0 0 0 38Z"
+          ></path>
+          <path class="illustration-rain" d="m83 137-7 13m39-13-7 13m39-13-7 13"></path>
+          <circle class="illustration-star" cx="45" cy="42" r="3"></circle>
+          <circle class="illustration-star" cx="86" cy="30" r="2"></circle>
+          <circle class="illustration-star" cx="211" cy="91" r="3"></circle>
+        </svg>
+
+        <p class="status-eyebrow" id="error-eyebrow">CONNECTION PAUSED</p>
+        <h1 class="status-title" id="error-title">The sky is out of reach</h1>
+        <p class="status-message" id="error-message">
+          Atmos needs an internet connection to refresh the forecast.
+        </p>
+        <button class="status-action" id="retry-weather" type="button">Try again</button>
+      </div>
+    </div>
+
+    <div class="storage-notice" id="storage-notice" role="status" aria-live="polite" hidden>
+      Favorites and the selected city will only be kept until this page is closed.
+    </div>
+
+    <div class="weather-background" aria-hidden="true">
+      <span class="ambient-blob ambient-blob-one"></span>
+      <span class="ambient-blob ambient-blob-two"></span>
+    </div>
+
+    <div class="favorites-backdrop" id="favorites-backdrop" hidden></div>
+
+    <header class="topBar">
+      <a href="" class="brand">
+        <span class="brand-name">Atmos</span>
+        <span class="brand-tagline">your calm weather companion</span>
+      </a>
+
+      <div class="search-container">
+        <form class="search-form" id="search-form">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            name="city-search"
+            id="city-search"
+            placeholder="Search a city..."
+            aria-label="Search for a city"
+            autocomplete="off"
+            aria-controls="city-results"
+            aria-expanded="false"
+          />
+          <button
+            class="search-favorite-button"
+            id="save-search-city"
+            type="button"
+            aria-label="Save searched city to favorites"
+            title="Save searched city"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8L12 3.5Z"
+              />
             </svg>
+          </button>
+        </form>
 
-            <p class="status-eyebrow" id="error-eyebrow">CONNECTION PAUSED</p>
-            <h1 class="status-title" id="error-title">The sky is out of reach</h1>
-            <p class="status-message" id="error-message">Atmos needs an internet connection to refresh the forecast.</p>
-            <button class="status-action" id="retry-weather" type="button">Try again</button>
-         </div>
+        <ul
+          class="city-results"
+          id="city-results"
+          role="listbox"
+          aria-label="City search results"
+          hidden
+        ></ul>
       </div>
 
-      <div class="storage-notice" id="storage-notice" role="status" aria-live="polite" hidden>
-         Favorites and the selected city will only be kept until this page is closed.
+      <div class="unit-toggle" aria-label="Temp-unit">
+        <button type="button" class="unit-btn active" id="C-unit">°C</button>
+
+        <button type="button" class="unit-btn" id="F-unit">°F</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="top-weather-grid">
+        <section class="current-weather">
+          <button
+            class="weather-favorites-trigger"
+            id="open-favorites"
+            type="button"
+            aria-label="Show favorite cities"
+            title="Favorite cities"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 4.75h12a1.75 1.75 0 0 1 1.75 1.75V21L12 16.5 4.25 21V6.5A1.75 1.75 0 0 1 6 4.75Z"
+              />
+            </svg>
+          </button>
+          <div class="weather-location">
+            <div>
+              <p class="location-label">CURRENT LOCATION</p>
+
+              <h1 class="city-name">Erbil, Iraq</h1>
+
+              <p class="weather-date">Saturday, October 10</p>
+            </div>
+          </div>
+
+          <div class="current-weather-content">
+            <div class="temperature-info">
+              <p class="weather-condition">Partly Cloudy</p>
+
+              <div class="temperature">28<span>°</span></div>
+
+              <p class="feels-like">Feels like 30°</p>
+
+              <div class="temperature-range">
+                <span>H: 31°</span>
+
+                <span>L: 21°</span>
+              </div>
+            </div>
+
+            <div class="weather-visual" aria-hidden="true">
+              <img
+                class="weather-emoji current-iconW"
+                src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+                alt="Current weather"
+              />
+            </div>
+          </div>
+
+          <div class="favorites-inline" id="favorites-inline" hidden>
+            <div class="favorites-screen-heading">
+              <div>
+                <p class="favorites-eyebrow">YOUR SAVED PLACES</p>
+                <h2 id="favorites-title">Favorite cities</h2>
+              </div>
+            </div>
+            <p class="favorites-subtitle">
+              A little weather window into the places you care about.
+            </p>
+            <div class="favorite-cities-grid" id="favorite-cities-grid"></div>
+            <p class="favorites-empty" id="favorites-empty" hidden>
+              No saved cities yet. Search a city and tap the star to keep it here.
+            </p>
+          </div>
+        </section>
+
+        <section class="sun-card">
+          <h2 class="sun-card-title">Sunrise & Sunset</h2>
+
+          <div class="sun-event">
+            <div class="sun-icon sunrise-icon">↑</div>
+
+            <div>
+              <p class="sun-label">Sunrise</p>
+              <p class="sun-time sunrise-time">6:12 AM</p>
+            </div>
+          </div>
+
+          <div class="sun-divider"></div>
+
+          <div class="sun-event">
+            <div class="sun-icon sunset-icon">↓</div>
+
+            <div>
+              <p class="sun-label">Sunset</p>
+              <p class="sun-time sunset-time">5:42 PM</p>
+            </div>
+          </div>
+
+          <div class="daylight-info">
+            <p class="sun-label">Total daylight</p>
+            <p class="daylight-time">11h 30m</p>
+          </div>
+        </section>
       </div>
 
-      <div class="weather-background" aria-hidden="true">
-         <span class="ambient-blob ambient-blob-one"></span>
-         <span class="ambient-blob ambient-blob-two"></span>
-      </div>
+      <section class="weather-metrics">
+        <article class="metric-card">
+          <div class="metric-heading">
+            <span class="metric-icon humidity-icon">💧</span>
 
-      <div class="favorites-backdrop" id="favorites-backdrop" hidden></div>
+            <h2>Humidity</h2>
+          </div>
 
-      <header class="topBar">
-         
-         <a href="" class="brand">
-            <span class="brand-name">Atmos</span>
-            <span class="brand-tagline">your calm weather companion</span>
-         </a>
+          <p class="metric-value">35<span>%</span></p>
+          <p class="metric-description">Comfortable level</p>
+        </article>
 
-         <div class="search-container">
-            <form class="search-form" id="search-form">
-               <span class="search-icon" aria-hidden="true">⌕</span>
+        <article class="metric-card">
+          <div class="metric-heading">
+            <span class="metric-icon wind-icon">≋</span>
 
-               <input
-                  type="search"
-                  name="city-search"
-                  id="city-search"
-                  placeholder="Search a city..."
-                  aria-label="Search for a city"
-                  autocomplete="off"
-                  aria-controls="city-results"
-                  aria-expanded="false"
-               >
-               <button class="search-favorite-button" id="save-search-city" type="button" aria-label="Save searched city to favorites" title="Save searched city">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.8l6-.8L12 3.5Z"/></svg>
-               </button>
-            </form>
+            <h2>Wind Speed</h2>
+          </div>
 
-            <ul
-               class="city-results"
-               id="city-results"
-               role="listbox"
-               aria-label="City search results"
-               hidden
-            ></ul>
-         </div>
+          <p class="metric-value">12 <span>km/h</span></p>
+          <p class="metric-description">Light breeze</p>
+        </article>
 
-         <div class="unit-toggle" aria-label="Temp-unit">
-         
-            <button type="button" class="unit-btn active" id="C-unit">°C</button>
-            
-            <button type="button" class="unit-btn" id="F-unit">°F</button>
-         
-         </div>
+        <article class="metric-card">
+          <div class="metric-heading">
+            <span class="metric-icon uv-icon">☀</span>
 
-      </header>
+            <h2>UV Index</h2>
+          </div>
 
-      <main class="dashboard">
+          <p class="metric-value">5 <span>/ 11</span></p>
+          <p class="metric-description">Moderate</p>
+        </article>
 
-         <div class="top-weather-grid">
+        <article class="metric-card">
+          <div class="metric-heading">
+            <span class="metric-icon visibility-icon">◉</span>
 
-            <section class="current-weather">
-                     <button class="weather-favorites-trigger" id="open-favorites" type="button" aria-label="Show favorite cities" title="Favorite cities">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75h12a1.75 1.75 0 0 1 1.75 1.75V21L12 16.5 4.25 21V6.5A1.75 1.75 0 0 1 6 4.75Z"/></svg>
-                     </button>
-                        <div class="weather-location">
+            <h2>Visibility</h2>
+          </div>
 
-                     <div>
-                        
-                        <p class="location-label">CURRENT LOCATION</p>
-                        
-                        <h1 class="city-name">Erbil, Iraq</h1>
-                        
-                        <p class="weather-date">Saturday, October 10</p>
-                     
-                     </div>
+          <p class="metric-value">--- <span>km</span></p>
+          <p class="metric-description">Clear conditions</p>
+        </article>
+      </section>
 
-                  </div>
+      <section class="hourly-section">
+        <div class="section-heading">
+          <div>
+            <h2>Hourly Forecast</h2>
+            <p>Weather changes throughout the day</p>
+          </div>
 
-                  <div class="current-weather-content">
-                     <div class="temperature-info">
-                        
-                        <p class="weather-condition">Partly Cloudy</p>
+          <span class="forecast-label">NEXT 6 HOURS</span>
+        </div>
 
-                        <div class="temperature">
-                           28<span>°</span>
-                        </div>
+        <div class="hourly-list">
+          <article class="hourly-card active">
+            <p class="hourly-time">Now</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">28°</p>
+            <p class="hourly-rain">10% rain</p>
+          </article>
 
-                        <p class="feels-like">Feels like 30°</p>
+          <article class="hourly-card">
+            <p class="hourly-time">1 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">29°</p>
+            <p class="hourly-rain">0% rain</p>
+          </article>
 
-                        <div class="temperature-range">
-                        
-                           <span>H: 31°</span>
-                        
-                           <span>L: 21°</span>
-                        
-                        </div>
-                     
-                     </div>
+          <article class="hourly-card">
+            <p class="hourly-time">2 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">30°</p>
+            <p class="hourly-rain">0% rain</p>
+          </article>
 
-                     <div class="weather-visual" aria-hidden="true">
-                     
-                        <img
-                           class="weather-emoji current-iconW"
-                           src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                           alt="Current weather"
-                        >
-                     
-                     </div>
+          <article class="hourly-card">
+            <p class="hourly-time">3 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">29°</p>
+            <p class="hourly-rain">5% rain</p>
+          </article>
 
-                  </div>
+          <article class="hourly-card">
+            <p class="hourly-time">4 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">27°</p>
+            <p class="hourly-rain">10% rain</p>
+          </article>
 
-                  <div class="favorites-inline" id="favorites-inline" hidden>
-                     <div class="favorites-screen-heading">
-                        <div>
-                           <p class="favorites-eyebrow">YOUR SAVED PLACES</p>
-                           <h2 id="favorites-title">Favorite cities</h2>
-                        </div>
-                     </div>
-                     <p class="favorites-subtitle">A little weather window into the places you care about.</p>
-                     <div class="favorite-cities-grid" id="favorite-cities-grid"></div>
-                     <p class="favorites-empty" id="favorites-empty" hidden>No saved cities yet. Search a city and tap the star to keep it here.</p>
-                  </div>
+          <article class="hourly-card">
+            <p class="hourly-time">5 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">25°</p>
+            <p class="hourly-rain">15% rain</p>
+          </article>
 
-            </section>
+          <article class="hourly-card">
+            <p class="hourly-time">6 PM</p>
+            <img
+              class="weather-emoji hourly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="hourly-temp">23°</p>
+            <p class="hourly-rain">5% rain</p>
+          </article>
+        </div>
+      </section>
 
-            <section class="sun-card">
+      <section class="weekly-section">
+        <div class="section-heading">
+          <div>
+            <h2>7-Day Forecast</h2>
+            <p>The week ahead at a glance</p>
+          </div>
+          <span class="forecast-label">NEXT 7 DAYS</span>
+        </div>
 
-               <h2 class="sun-card-title">Sunrise & Sunset</h2>
+        <div class="weekly-list">
+          <article class="weekly-row today">
+            <p class="weekly-day">Today</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Partly cloudy</p>
 
-               <div class="sun-event">
-               
-                  <div class="sun-icon sunrise-icon">↑</div>
-               
-                  <div>
-                  
-                     <p class="sun-label">Sunrise</p>
-                     <p class="sun-time sunrise-time">6:12 AM</p>
-                  
-                  </div>
-                  
-               </div>
+            <div class="weekly-temperatures">
+              <span class="weekly-low">21°</span>
 
-               <div class="sun-divider"></div>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
 
-               <div class="sun-event">
-               
-                  <div class="sun-icon sunset-icon">↓</div>
-
-                  <div>
-                  
-                     <p class="sun-label">Sunset</p>
-                     <p class="sun-time sunset-time">5:42 PM</p>
-
-                  </div>
-
-               </div>
-
-               <div class="daylight-info">
-               
-                  <p class="sun-label">Total daylight</p>
-                  <p class="daylight-time">11h 30m</p>
-               
-               </div>
-
-            </section>
-
-         </div>
-
-
-         <section class="weather-metrics">
-
-            <article class="metric-card">
-            
-               <div class="metric-heading">
-            
-                  <span class="metric-icon humidity-icon">💧</span>
-            
-                  <h2>Humidity</h2>
-            
-               </div>
-            
-               <p class="metric-value">35<span>%</span></p>
-               <p class="metric-description">Comfortable level</p>
-            
-            </article>
-
-            <article class="metric-card">
-            
-               <div class="metric-heading">
-            
-                  <span class="metric-icon wind-icon">≋</span>
-            
-                  <h2>Wind Speed</h2>
-            
-               </div>
-            
-               <p class="metric-value">12 <span>km/h</span></p>
-               <p class="metric-description">Light breeze</p>
-            
-            </article>
-
-            <article class="metric-card">
-            
-               <div class="metric-heading">
-            
-                  <span class="metric-icon uv-icon">☀</span>
-            
-                  <h2>UV Index</h2>
-            
-               </div>
-            
-               <p class="metric-value">5 <span>/ 11</span></p>
-               <p class="metric-description">Moderate</p>
-            
-            </article>
-
-            <article class="metric-card">
-            
-               <div class="metric-heading">
-                  
-                  <span class="metric-icon visibility-icon">◉</span>
-                  
-                  <h2>Visibility</h2>
-               
-               </div>
-               
-               <p class="metric-value">--- <span>km</span></p>
-               <p class="metric-description">Clear conditions</p>
-            
-            </article>
-
-         </section>
-
-
-         <section class="hourly-section">
-
-            <div class="section-heading">
-               
-               <div>
-                  
-                  <h2>Hourly Forecast</h2>
-                  <p>Weather changes throughout the day</p>
-               
-               </div>
-
-               <span class="forecast-label">NEXT 6 HOURS</span>
-            
+              <span class="weekly-high">31°</span>
             </div>
+          </article>
 
-            <div class="hourly-list">
+          <article class="weekly-row">
+            <p class="weekly-day">Sun</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Sunny</p>
 
-               <article class="hourly-card active">
-               
-                  <p class="hourly-time">Now</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">28°</p>
-                  <p class="hourly-rain">10% rain</p>
-               
-               </article>
+            <div class="weekly-temperatures">
+              <span class="weekly-low">22°</span>
 
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">1 PM</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">29°</p>
-                  <p class="hourly-rain">0% rain</p>
-               
-               </article>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
 
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">2 PM</p>
-                  <img
-                     class="weather-emoji  hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">30°</p>
-                  <p class="hourly-rain">0% rain</p>
-               
-               </article>
-
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">3 PM</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">29°</p>
-                  <p class="hourly-rain">5% rain</p>
-               
-               </article>
-
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">4 PM</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">27°</p>
-                  <p class="hourly-rain">10% rain</p>
-               
-               </article>
-
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">5 PM</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">25°</p>
-                  <p class="hourly-rain">15% rain</p>
-               
-               </article>
-
-               <article class="hourly-card">
-               
-                  <p class="hourly-time">6 PM</p>
-                  <img
-                     class="weather-emoji hourly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="hourly-temp">23°</p>
-                  <p class="hourly-rain">5% rain</p>
-               
-               </article>
-
+              <span class="weekly-high">33°</span>
             </div>
+          </article>
 
-         </section>
+          <article class="weekly-row">
+            <p class="weekly-day">Mon</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Partly cloudy</p>
 
+            <div class="weekly-temperatures">
+              <span class="weekly-low">20°</span>
 
-         <section class="weekly-section">
-            
-            <div class="section-heading">
-               
-               <div>
-                  <h2>7-Day Forecast</h2>
-                  <p>The week ahead at a glance</p>
-               </div>
-               <span class="forecast-label">NEXT 7 DAYS</span>
-            
+              <div class="temperature-bar">
+                <span></span>
+              </div>
+
+              <span class="weekly-high">30°</span>
             </div>
+          </article>
 
-            <div class="weekly-list">
-               
-               <article class="weekly-row today">
-                  
-                  <p class="weekly-day">Today</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Partly cloudy</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">21°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">31°</span>
-                  </div>
-               
-               </article>
+          <article class="weekly-row">
+            <p class="weekly-day">Tue</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Cloudy</p>
 
-               <article class="weekly-row">
-                  
-                  <p class="weekly-day">Sun</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Sunny</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">22°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">33°</span>
-                  </div>
-               
-               </article>
+            <div class="weekly-temperatures">
+              <span class="weekly-low">19°</span>
 
-               <article class="weekly-row">
-                  
-                  <p class="weekly-day">Mon</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Partly cloudy</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">20°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">30°</span>
-                  </div>
-               
-               </article>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
 
-               <article class="weekly-row">
-               
-                  <p class="weekly-day">Tue</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Cloudy</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">19°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">28°</span>
-                  </div>
-               
-               </article>
-
-               <article class="weekly-row">
-                  
-                  <p class="weekly-day">Wed</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Light rain</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">18°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">25°</span>
-                  </div>
-               
-               </article>
-
-               <article class="weekly-row">
-                  
-                  <p class="weekly-day">Thu</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Partly cloudy</p>
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">20°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">29°</span>
-                  </div>
-               
-               </article>
-
-               <article class="weekly-row">
-                  
-                  <p class="weekly-day">Fri</p>
-                  <img
-                     class="weather-emoji weekly-icon"
-                     src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
-                     alt="Current weather"
-                  >
-                  <p class="weekly-condition">Sunny</p>
-                  
-                  <div class="weekly-temperatures">
-                     <span class="weekly-low">21°</span>
-                     
-                     <div class="temperature-bar">
-                        <span></span>
-                     </div>
-                     
-                     <span class="weekly-high">32°</span>
-                  </div>
-               
-               </article>
-            
+              <span class="weekly-high">28°</span>
             </div>
-         
-         </section>
+          </article>
 
+          <article class="weekly-row">
+            <p class="weekly-day">Wed</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Light rain</p>
 
-         <section class="temperature-trend">
+            <div class="weekly-temperatures">
+              <span class="weekly-low">18°</span>
 
-            <div class="section-heading">
-               <div>
-                  <h2>Temperature Trend</h2>
-                  <p>How the temperature changes throughout the day</p>
-               </div>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
 
-               <span class="forecast-label">TODAY</span>
+              <span class="weekly-high">25°</span>
             </div>
+          </article>
 
-            <div class="chart-summary">
-               <div>
-                  <p class="chart-label">Today's temperature</p>
-                  <p class="chart-value">28° <span>Currently</span></p>
-               </div>
+          <article class="weekly-row">
+            <p class="weekly-day">Thu</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Partly cloudy</p>
+            <div class="weekly-temperatures">
+              <span class="weekly-low">20°</span>
 
-               <div class="chart-range">
-                  <span>Low 21°</span>
-                  <span>High 31°</span>
-               </div>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
+
+              <span class="weekly-high">29°</span>
             </div>
+          </article>
 
-            <div class="chart-container">
+          <article class="weekly-row">
+            <p class="weekly-day">Fri</p>
+            <img
+              class="weather-emoji weekly-icon"
+              src="https://cdn.meteocons.com/3.0.0-next.10/svg/fill/clear-night.svg"
+              alt="Current weather"
+            />
+            <p class="weekly-condition">Sunny</p>
 
-               <svg
-                  class="temperature-chart"
-                  viewBox="0 0 700 230"
-                  role="img"
-                  aria-label="Illustrative temperature trend, rising from 22 degrees in the morning to 31 degrees in the afternoon, then falling to 24 degrees at night"
-               >
+            <div class="weekly-temperatures">
+              <span class="weekly-low">21°</span>
 
-                  <defs>
-                  <linearGradient id="temperature-fill" x1="0" y1="0" x2="0" y2="1">
-                     <stop offset="0%" stop-color="#79aaff" stop-opacity="0.30" />
-                     <stop offset="100%" stop-color="#79aaff" stop-opacity="0" />
-                  </linearGradient>
-                  </defs>
+              <div class="temperature-bar">
+                <span></span>
+              </div>
 
-                  <!-- Horizontal grid lines -->
-                  <g class="chart-grid">
-                  <line x1="20" y1="35" x2="680" y2="35" />
-                  <line x1="20" y1="85" x2="680" y2="85" />
-                  <line x1="20" y1="135" x2="680" y2="135" />
-                  <line x1="20" y1="185" x2="680" y2="185" />
-                  </g>
+              <span class="weekly-high">32°</span>
+            </div>
+          </article>
+        </div>
+      </section>
 
-                  <!-- Area under the curve -->
-                  <path
-                  class="chart-area"
-                  d="M 30 165
+      <section class="temperature-trend">
+        <div class="section-heading">
+          <div>
+            <h2>Temperature Trend</h2>
+            <p>How the temperature changes throughout the day</p>
+          </div>
+
+          <span class="forecast-label">TODAY</span>
+        </div>
+
+        <div class="chart-summary">
+          <div>
+            <p class="chart-label">Today's temperature</p>
+            <p class="chart-value">28° <span>Currently</span></p>
+          </div>
+
+          <div class="chart-range">
+            <span>Low 21°</span>
+            <span>High 31°</span>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <svg
+            class="temperature-chart"
+            viewBox="0 0 700 230"
+            role="img"
+            aria-label="Illustrative temperature trend, rising from 22 degrees in the morning to 31 degrees in the afternoon, then falling to 24 degrees at night"
+          >
+            <defs>
+              <linearGradient id="temperature-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#79aaff" stop-opacity="0.30" />
+                <stop offset="100%" stop-color="#79aaff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Horizontal grid lines -->
+            <g class="chart-grid">
+              <line x1="20" y1="35" x2="680" y2="35" />
+              <line x1="20" y1="85" x2="680" y2="85" />
+              <line x1="20" y1="135" x2="680" y2="135" />
+              <line x1="20" y1="185" x2="680" y2="185" />
+            </g>
+
+            <!-- Area under the curve -->
+            <path
+              class="chart-area"
+              d="M 30 165
                      C 90 150, 115 110, 160 105
                      S 240 70, 290 65
                      S 380 30, 430 45
@@ -672,91 +612,138 @@
                      S 635 145, 670 155
                      L 670 195
                      L 30 195 Z"
-                  />
+            />
 
-                  <!-- Temperature curve -->
-                  <path
-                  class="chart-line"
-                  d="M 30 165
+            <!-- Temperature curve -->
+            <path
+              class="chart-line"
+              d="M 30 165
                      C 90 150, 115 110, 160 105
                      S 240 70, 290 65
                      S 380 30, 430 45
                      S 520 95, 560 110
                      S 635 145, 670 155"
-                  />
+            />
 
-                  <!-- Data points -->
-                  <g class="chart-points">
-                  <circle cx="30" cy="165" r="5" />
-                  <circle cx="160" cy="105" r="5" />
-                  <circle cx="290" cy="65" r="5" />
-                  <circle cx="430" cy="45" r="5" />
-                  <circle cx="560" cy="110" r="5" />
-                  <circle cx="670" cy="155" r="5" />
-                  </g>
+            <!-- Data points -->
+            <g class="chart-points">
+              <circle cx="30" cy="165" r="5" />
+              <circle cx="160" cy="105" r="5" />
+              <circle cx="290" cy="65" r="5" />
+              <circle cx="430" cy="45" r="5" />
+              <circle cx="560" cy="110" r="5" />
+              <circle cx="670" cy="155" r="5" />
+            </g>
 
-                  <!-- Temperature labels -->
-                  <g class="chart-temperatures">
-                  <text x="30" y="148">22°</text>
-                  <text x="160" y="88">25°</text>
-                  <text x="290" y="48">28°</text>
-                  <text x="430" y="27">31°</text>
-                  <text x="560" y="92">27°</text>
-                  <text x="670" y="137">24°</text>
-                  </g>
+            <!-- Temperature labels -->
+            <g class="chart-temperatures">
+              <text x="30" y="148">22°</text>
+              <text x="160" y="88">25°</text>
+              <text x="290" y="48">28°</text>
+              <text x="430" y="27">31°</text>
+              <text x="560" y="92">27°</text>
+              <text x="670" y="137">24°</text>
+            </g>
 
-                  <!-- Time labels -->
-                  <g class="chart-times">
-                  <text x="30" y="220">6 AM</text>
-                  <text x="160" y="220">9 AM</text>
-                  <text x="290" y="220">12 PM</text>
-                  <text x="430" y="220">3 PM</text>
-                  <text x="560" y="220">6 PM</text>
-                  <text x="670" y="220">9 PM</text>
-                  </g>
+            <!-- Time labels -->
+            <g class="chart-times">
+              <text x="30" y="220">6 AM</text>
+              <text x="160" y="220">9 AM</text>
+              <text x="290" y="220">12 PM</text>
+              <text x="430" y="220">3 PM</text>
+              <text x="560" y="220">6 PM</text>
+              <text x="670" y="220">9 PM</text>
+            </g>
+          </svg>
+        </div>
 
-               </svg>
+        <p class="chart-note">Your 15-Hour Temperature Reference.</p>
+      </section>
+    </main>
 
-            </div>
+    <footer class="footer">
+      <div class="footer-copy">
+        <p class="footer-tagline">Designed for calm, everyday planning.</p>
+        <p class="footer-copyright">&copy; 2026 WMJD. All rights reserved.</p>
+      </div>
 
-            <p class="chart-note">
-               Your 15-Hour Temperature Reference.
-            </p>
-
-         </section>
-
-      </main>
-
-      <footer class="footer">
-         <div class="footer-copy">
-            <p class="footer-tagline">Designed for calm, everyday planning.</p>
-            <p class="footer-copyright">&copy; 2026 WMJD. All rights reserved.</p>
-         </div>
-
-         <nav class="footer-links" aria-label="WMJD social and contact links">
-            <a class="footer-link" href="https://github.com/WMJD10" target="_blank" rel="noopener noreferrer" aria-label="WMJD on GitHub" title="GitHub">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.23-5.1 5.5.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-               <span>GitHub</span>
-            </a>
-            <a class="footer-link" href="https://www.instagram.com/mjd_.__" target="_blank" rel="noopener noreferrer" aria-label="MJD on Instagram" title="Instagram">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="footer-icon-dot" cx="17.5" cy="6.7" r="1"/></svg>
-               <span>Instagram</span>
-            </a>
-            <a class="footer-link" href="https://www.tiktok.com/@.m_jd" target="_blank" rel="noopener noreferrer" aria-label="MJD on TikTok" title="TikTok">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.2a6.2 6.2 0 0 1-4.1-1.5v8.2a6 6 0 1 1-5.2-5.9v3.3a2.8 2.8 0 1 0 2 2.7V2.5h3.2c.2 2.1 1.8 3.9 4.1 4.2v.5Z"/></svg>
-               <span>TikTok</span>
-            </a>
-            <a class="footer-link" href="https://t.me/W_MJD" target="_blank" rel="noopener noreferrer" aria-label="Message WMJD on Telegram" title="Telegram">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.6 4.1-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 12.9.8 11.4c-1.1-.3-1.1-1.1.2-1.6L20 2.5c.9-.3 1.8.2 1.6 1.6Z"/></svg>
-               <span>Telegram</span>
-            </a>
-            <a class="footer-link" href="https://wa.me/WMJD" target="_blank" rel="noopener noreferrer" aria-label="Message WMJD on WhatsApp" title="WhatsApp">
-               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5a11.8 11.8 0 0 0 14.1-18.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.2l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-2.3-1.4 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.2-.3-.3-.6-.4Z"/></svg>
-               <span>WhatsApp</span>
-            </a>
-         </nav>
-      </footer>
-      
-   </body>
-
+      <nav class="footer-links" aria-label="WMJD social and contact links">
+        <a
+          class="footer-link"
+          href="https://github.com/WMJD10"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WMJD on GitHub"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.23-5.1 5.5.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a
+          class="footer-link"
+          href="https://www.instagram.com/mjd_.__"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="MJD on Instagram"
+          title="Instagram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle class="footer-icon-dot" cx="17.5" cy="6.7" r="1" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a
+          class="footer-link"
+          href="https://www.tiktok.com/@.m_jd"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="MJD on TikTok"
+          title="TikTok"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M19.6 7.2a6.2 6.2 0 0 1-4.1-1.5v8.2a6 6 0 1 1-5.2-5.9v3.3a2.8 2.8 0 1 0 2 2.7V2.5h3.2c.2 2.1 1.8 3.9 4.1 4.2v.5Z"
+            />
+          </svg>
+          <span>TikTok</span>
+        </a>
+        <a
+          class="footer-link"
+          href="https://t.me/W_MJD"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message WMJD on Telegram"
+          title="Telegram"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="m21.6 4.1-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 12.9.8 11.4c-1.1-.3-1.1-1.1.2-1.6L20 2.5c.9-.3 1.8.2 1.6 1.6Z"
+            />
+          </svg>
+          <span>Telegram</span>
+        </a>
+        <a
+          class="footer-link"
+          href="https://wa.me/WMJD"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Message WMJD on WhatsApp"
+          title="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5a11.8 11.8 0 0 0 14.1-18.5ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.2l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-2.3-1.4 8.8 8.8 0 0 1-1.6-2c-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.3s1 2.7 1.1 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2-.1-.2-.3-.3-.6-.4Z"
+            />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+    </footer>
+  </body>
 </html>

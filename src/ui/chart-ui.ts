@@ -1,8 +1,5 @@
 import type { TrendPoint, WeatherData } from "../types/weather";
-import {
-  convertTemperature,
-  type TemperatureUnit,
-} from "../utils/temperature";
+import { convertTemperature, type TemperatureUnit } from "../utils/temperature";
 
 interface ChartPoint {
   x: number;
@@ -11,14 +8,8 @@ interface ChartPoint {
 }
 
 export interface ChartUi {
-  updateTrendSummary: (
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ) => void;
-  updateTrendLabels: (
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ) => void;
+  updateTrendSummary: (weatherData: WeatherData, unit: TemperatureUnit) => void;
+  updateTrendLabels: (weatherData: WeatherData, unit: TemperatureUnit) => void;
   updateTrendPoints: (weatherData: WeatherData) => void;
   updateTrendLine: (weatherData: WeatherData) => void;
   updateTrendArea: (weatherData: WeatherData) => void;
@@ -29,69 +20,32 @@ export function createChartUi(documentRoot: Document = document): ChartUi {
     documentRoot,
     ".chart-temperatures text",
   );
-  const chartTimeLabels = getElements<SVGTextElement>(
-    documentRoot,
-    ".chart-times text",
-  );
-  const chartCurrentValue = getRequiredElement<SVGTextElement>(
-    documentRoot,
-    ".chart-value",
-  );
-  const chartRange = getElements<SVGTextElement>(
-    documentRoot,
-    ".chart-range span",
-  );
-  const chartLine = getRequiredElement<SVGPathElement>(
-    documentRoot,
-    ".chart-line",
-  );
-  const chartArea = getRequiredElement<SVGPathElement>(
-    documentRoot,
-    ".chart-area",
-  );
-  const chartPoints = getElements<SVGCircleElement>(
-    documentRoot,
-    ".chart-points circle",
-  );
+  const chartTimeLabels = getElements<SVGTextElement>(documentRoot, ".chart-times text");
+  const chartCurrentValue = getRequiredElement<SVGTextElement>(documentRoot, ".chart-value");
+  const chartRange = getElements<SVGTextElement>(documentRoot, ".chart-range span");
+  const chartLine = getRequiredElement<SVGPathElement>(documentRoot, ".chart-line");
+  const chartArea = getRequiredElement<SVGPathElement>(documentRoot, ".chart-area");
+  const chartPoints = getElements<SVGCircleElement>(documentRoot, ".chart-points circle");
   const chartCurrentText = getRequiredTextNode(chartCurrentValue);
 
-  function updateTrendSummary(
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ): void {
-    const displayedCurrent = convertTemperature(
-      weatherData.current.temperature,
-      unit,
-    );
-    const trendTemperatures = weatherData.trend.map(
-      (point) => point.temperature,
-    );
-    const displayedLow = convertTemperature(
-      Math.min(...trendTemperatures),
-      unit,
-    );
-    const displayedHigh = convertTemperature(
-      Math.max(...trendTemperatures),
-      unit,
-    );
+  function updateTrendSummary(weatherData: WeatherData, unit: TemperatureUnit): void {
+    const displayedCurrent = convertTemperature(weatherData.current.temperature, unit);
+    const trendTemperatures = weatherData.trend.map((point) => point.temperature);
+    const displayedLow = convertTemperature(Math.min(...trendTemperatures), unit);
+    const displayedHigh = convertTemperature(Math.max(...trendTemperatures), unit);
 
     chartCurrentText.textContent = `${displayedCurrent}° `;
     getRequiredAt(chartRange, 0).textContent = ` Low ${displayedLow}°`;
     getRequiredAt(chartRange, 1).textContent = ` High ${displayedHigh}°`;
   }
 
-  function updateTrendLabels(
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ): void {
+  function updateTrendLabels(weatherData: WeatherData, unit: TemperatureUnit): void {
     weatherData.trend.forEach((point, index) => {
       const temperatureLabel = getRequiredAt(chartTemperatureLabels, index);
       temperatureLabel.textContent = `${convertTemperature(point.temperature, unit)}°`;
 
       if (point.time) {
-        getRequiredAt(chartTimeLabels, index).textContent = formatTrendTime(
-          point.time,
-        );
+        getRequiredAt(chartTimeLabels, index).textContent = formatTrendTime(point.time);
       }
     });
   }
@@ -180,8 +134,7 @@ export function getTrendPoints(trend: TrendPoint[]): ChartPoint[] {
       temperatureRange === 0
         ? (chartTop + chartBottom) / 2
         : chartBottom -
-          ((temperature - minTemperature) / temperatureRange) *
-            (chartBottom - chartTop);
+          ((temperature - minTemperature) / temperatureRange) * (chartBottom - chartTop);
 
     return { x, y, temperature };
   });
@@ -218,17 +171,11 @@ function formatTrendTime(time: string): string {
   });
 }
 
-function getElements<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T[] {
+function getElements<T extends Element>(documentRoot: Document, selector: string): T[] {
   return Array.from(documentRoot.querySelectorAll<T>(selector));
 }
 
-function getRequiredElement<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T {
+function getRequiredElement<T extends Element>(documentRoot: Document, selector: string): T {
   const element = documentRoot.querySelector<T>(selector);
 
   if (!element) {

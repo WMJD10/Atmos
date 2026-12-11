@@ -7,15 +7,8 @@ import type {
   WeatherData,
   WeeklyWeather,
 } from "../types/weather";
-import {
-  formatDaylightDuration,
-  formatLocalTime,
-  formatWeekday,
-} from "../utils/date-formatting";
-import {
-  getWeatherCondition,
-  getWeatherIcon,
-} from "../utils/weather-codes";
+import { formatDaylightDuration, formatLocalTime, formatWeekday } from "../utils/date-formatting";
+import { getWeatherCondition, getWeatherIcon } from "../utils/weather-codes";
 
 const OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast";
 
@@ -49,10 +42,7 @@ export async function getWeatherData(
   }
 }
 
-export function buildWeatherData(
-  data: OpenMeteoResponse,
-  location: Location,
-): WeatherData {
+export function buildWeatherData(data: OpenMeteoResponse, location: Location): WeatherData {
   const daily = getDailyForecast(data);
   const currentHourIndex = getCurrentHourIndex(data);
 
@@ -86,12 +76,8 @@ export function buildWeatherData(
     metrics: {
       humidity: data.current.relative_humidity_2m,
       windSpeed: data.current.wind_speed_10m,
-      uvIndex:
-        currentHourIndex >= 0 ? data.hourly.uv_index[currentHourIndex] : null,
-      visibility:
-        currentHourIndex >= 0
-          ? data.hourly.visibility[currentHourIndex] / 1000
-          : null,
+      uvIndex: currentHourIndex >= 0 ? data.hourly.uv_index[currentHourIndex] : null,
+      visibility: currentHourIndex >= 0 ? data.hourly.visibility[currentHourIndex] / 1000 : null,
     },
   };
 }
@@ -123,23 +109,15 @@ function getDailyForecast(data: OpenMeteoResponse): DailyWeather[] {
 function getCurrentHourIndex(data: OpenMeteoResponse): number {
   const currentHour = data.current.time.slice(0, 13);
 
-  return data.hourly.time.findIndex(
-    (time) => time.slice(0, 13) === currentHour,
-  );
+  return data.hourly.time.findIndex((time) => time.slice(0, 13) === currentHour);
 }
 
-function getHourlyForecast(
-  data: OpenMeteoResponse,
-  currentHourIndex: number,
-): HourlyWeather[] {
+function getHourlyForecast(data: OpenMeteoResponse, currentHourIndex: number): HourlyWeather[] {
   if (currentHourIndex < 0) {
     return [];
   }
 
-  const availableHours = Math.min(
-    7,
-    data.hourly.time.length - currentHourIndex,
-  );
+  const availableHours = Math.min(7, data.hourly.time.length - currentHourIndex);
 
   const requiredFields = [
     data.hourly.temperature_2m,
@@ -150,9 +128,7 @@ function getHourlyForecast(
 
   if (
     availableHours <= 0 ||
-    requiredFields.some(
-      (values) => values.length < currentHourIndex + availableHours,
-    )
+    requiredFields.some((values) => values.length < currentHourIndex + availableHours)
   ) {
     return [];
   }
@@ -166,10 +142,7 @@ function getHourlyForecast(
         time: index === 0 ? "Now" : formatLocalTime(time),
         temperature: data.hourly.temperature_2m[hourIndex],
         condition: getWeatherCondition(data.hourly.weather_code[hourIndex]),
-        icon: getWeatherIcon(
-          data.hourly.weather_code[hourIndex],
-          data.hourly.is_day[hourIndex],
-        ),
+        icon: getWeatherIcon(data.hourly.weather_code[hourIndex], data.hourly.is_day[hourIndex]),
         rainChance: data.hourly.precipitation_probability[hourIndex],
       };
     });
@@ -177,9 +150,7 @@ function getHourlyForecast(
 
 function getTrend(data: OpenMeteoResponse): TrendPoint[] {
   const currentHour = data.current.time.slice(0, 13);
-  const startIndex = data.hourly.time.findIndex(
-    (time) => time.slice(0, 13) >= currentHour,
-  );
+  const startIndex = data.hourly.time.findIndex((time) => time.slice(0, 13) >= currentHour);
   const lastIndex = data.hourly.time.length - 1;
 
   if (startIndex < 0 || lastIndex < 0) {

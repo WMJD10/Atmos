@@ -2,10 +2,7 @@ import type { Location } from "../types/location";
 import type { WeatherData } from "../types/weather";
 import { buildWeatherData, getWeatherData } from "../services/weather-api";
 import { readStoredValue, writeStoredValue } from "../services/storage-service";
-import {
-  convertTemperature,
-  type TemperatureUnit,
-} from "../utils/temperature";
+import { convertTemperature, type TemperatureUnit } from "../utils/temperature";
 
 const FAVORITES_STORAGE_KEY = "atmos-favorite-cities";
 
@@ -33,38 +30,17 @@ export function createFavoritesUi(
     documentRoot,
     "#open-favorites",
   );
-  const citySearchInput = getRequiredElement<HTMLInputElement>(
-    documentRoot,
-    "#city-search",
-  );
+  const citySearchInput = getRequiredElement<HTMLInputElement>(documentRoot, "#city-search");
   const saveSearchCityButton = getRequiredElement<HTMLButtonElement>(
     documentRoot,
     "#save-search-city",
   );
-  const favoritesInline = getRequiredElement<HTMLElement>(
-    documentRoot,
-    "#favorites-inline",
-  );
-  const favoritesBackdrop = getRequiredElement<HTMLElement>(
-    documentRoot,
-    "#favorites-backdrop",
-  );
-  const currentWeatherCard = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".current-weather",
-  );
-  const favoriteCitiesGrid = getRequiredElement<HTMLElement>(
-    documentRoot,
-    "#favorite-cities-grid",
-  );
-  const favoritesEmpty = getRequiredElement<HTMLElement>(
-    documentRoot,
-    "#favorites-empty",
-  );
-  const weatherLocation = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".weather-location",
-  );
+  const favoritesInline = getRequiredElement<HTMLElement>(documentRoot, "#favorites-inline");
+  const favoritesBackdrop = getRequiredElement<HTMLElement>(documentRoot, "#favorites-backdrop");
+  const currentWeatherCard = getRequiredElement<HTMLElement>(documentRoot, ".current-weather");
+  const favoriteCitiesGrid = getRequiredElement<HTMLElement>(documentRoot, "#favorite-cities-grid");
+  const favoritesEmpty = getRequiredElement<HTMLElement>(documentRoot, "#favorites-empty");
+  const weatherLocation = getRequiredElement<HTMLElement>(documentRoot, ".weather-location");
   const currentWeatherContent = getRequiredElement<HTMLElement>(
     documentRoot,
     ".current-weather-content",
@@ -76,9 +52,7 @@ export function createFavoritesUi(
 
   function isFavorite(location: Location): boolean {
     return favoriteCities.some(
-      (city) =>
-        city.latitude === location.latitude &&
-        city.longitude === location.longitude,
+      (city) => city.latitude === location.latitude && city.longitude === location.longitude,
     );
   }
 
@@ -93,9 +67,7 @@ export function createFavoritesUi(
 
   function removeFavoriteCity(location: Location): void {
     favoriteCities = favoriteCities.filter(
-      (city) =>
-        city.latitude !== location.latitude ||
-        city.longitude !== location.longitude,
+      (city) => city.latitude !== location.latitude || city.longitude !== location.longitude,
     );
     writeStoredValue(FAVORITES_STORAGE_KEY, JSON.stringify(favoriteCities));
     void renderFavoriteCities();
@@ -106,10 +78,7 @@ export function createFavoritesUi(
     const activeLocation = options.getActiveLocation();
     const currentIsFavorite = isFavorite(activeLocation);
 
-    openFavoritesButton.classList.toggle(
-      "has-favorites",
-      favoriteCities.length > 0,
-    );
+    openFavoritesButton.classList.toggle("has-favorites", favoriteCities.length > 0);
     openFavoritesButton.setAttribute(
       "aria-label",
       `Open favorite cities (${favoriteCities.length})`,
@@ -120,10 +89,7 @@ export function createFavoritesUi(
 
     const query = citySearchInput.value.trim();
     const searchIsFavorite = Boolean(
-      query &&
-        favoriteCities.some(
-          (city) => city.name.toLowerCase() === query.toLowerCase(),
-        ),
+      query && favoriteCities.some((city) => city.name.toLowerCase() === query.toLowerCase()),
     );
     saveSearchCityButton.classList.toggle("is-saved", searchIsFavorite);
     saveSearchCityButton.setAttribute("aria-pressed", String(searchIsFavorite));
@@ -215,19 +181,13 @@ export function createFavoritesUi(
       const openButton = documentRoot.createElement("button");
       openButton.type = "button";
       openButton.className = "favorite-city-open";
-      openButton.setAttribute(
-        "aria-label",
-        `Load weather for ${city.name}, ${city.country}`,
-      );
+      openButton.setAttribute("aria-label", `Load weather for ${city.name}, ${city.country}`);
 
       const removeButton = documentRoot.createElement("button");
       removeButton.type = "button";
       removeButton.className = "favorite-city-remove";
       removeButton.textContent = "×";
-      removeButton.setAttribute(
-        "aria-label",
-        `Remove ${city.name} from favorites`,
-      );
+      removeButton.setAttribute("aria-label", `Remove ${city.name} from favorites`);
 
       const cityName = documentRoot.createElement("span");
       cityName.className = "favorite-city-name";
@@ -250,8 +210,7 @@ export function createFavoritesUi(
       currentMark.textContent = "CURRENT";
       const activeLocation = options.getActiveLocation();
       currentMark.hidden =
-        city.latitude !== activeLocation.latitude ||
-        city.longitude !== activeLocation.longitude;
+        city.latitude !== activeLocation.latitude || city.longitude !== activeLocation.longitude;
 
       openButton.append(cityName, countryName, weatherIcon, temperature, currentMark);
       card.append(openButton, removeButton);
@@ -330,10 +289,7 @@ function getWeatherIconUrl(icon: WeatherData["current"]["icon"]): string {
   return `https://cdn.meteocons.com/3.0.0-next.10/svg/fill/${icon}.svg`;
 }
 
-function getRequiredElement<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T {
+function getRequiredElement<T extends Element>(documentRoot: Document, selector: string): T {
   const element = documentRoot.querySelector<T>(selector);
 
   if (!element) {

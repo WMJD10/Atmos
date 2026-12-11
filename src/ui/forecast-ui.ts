@@ -1,32 +1,18 @@
 import type { WeatherData } from "../types/weather";
-import {
-  convertTemperature,
-  type TemperatureUnit,
-} from "../utils/temperature";
+import { convertTemperature, type TemperatureUnit } from "../utils/temperature";
 
 export interface ForecastUi {
-  updateHourlyTemperatures: (
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ) => void;
-  updateWeeklyTemperatures: (
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ) => void;
+  updateHourlyTemperatures: (weatherData: WeatherData, unit: TemperatureUnit) => void;
+  updateWeeklyTemperatures: (weatherData: WeatherData, unit: TemperatureUnit) => void;
   updateWeeklyTemperatureBars: (weatherData: WeatherData) => void;
   updateWeatherMetrics: (weatherData: WeatherData) => void;
   updateSunInfo: (weatherData: WeatherData) => void;
 }
 
-export function createForecastUi(
-  documentRoot: Document = document,
-): ForecastUi {
+export function createForecastUi(documentRoot: Document = document): ForecastUi {
   const hourlyCards = getElements<HTMLElement>(documentRoot, ".hourly-card");
   const weeklyRows = getElements<HTMLElement>(documentRoot, ".weekly-row");
-  const metricDescriptions = getElements<HTMLElement>(
-    documentRoot,
-    ".metric-description",
-  );
+  const metricDescriptions = getElements<HTMLElement>(documentRoot, ".metric-description");
   const humidity = getRequiredElement<HTMLElement>(
     documentRoot,
     ".metric-card:nth-child(1) .metric-value",
@@ -45,15 +31,9 @@ export function createForecastUi(
   );
   const sunrise = getRequiredElement<HTMLElement>(documentRoot, ".sunrise-time");
   const sunset = getRequiredElement<HTMLElement>(documentRoot, ".sunset-time");
-  const daylight = getRequiredElement<HTMLElement>(
-    documentRoot,
-    ".daylight-time",
-  );
+  const daylight = getRequiredElement<HTMLElement>(documentRoot, ".daylight-time");
 
-  function updateHourlyTemperatures(
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ): void {
+  function updateHourlyTemperatures(weatherData: WeatherData, unit: TemperatureUnit): void {
     hourlyCards.forEach((card, index) => {
       const hour = weatherData.hourly[index];
 
@@ -72,10 +52,7 @@ export function createForecastUi(
     });
   }
 
-  function updateWeeklyTemperatures(
-    weatherData: WeatherData,
-    unit: TemperatureUnit,
-  ): void {
+  function updateWeeklyTemperatures(weatherData: WeatherData, unit: TemperatureUnit): void {
     weeklyRows.forEach((row, index) => {
       const day = weatherData.weekly[index];
 
@@ -87,8 +64,7 @@ export function createForecastUi(
       icon.src = getWeatherIconUrl(day.icon);
       icon.alt = day.condition;
 
-      getRequiredElement<HTMLElement>(row, ".weekly-condition").textContent =
-        day.condition;
+      getRequiredElement<HTMLElement>(row, ".weekly-condition").textContent = day.condition;
       getRequiredElement<HTMLElement>(row, ".weekly-low").textContent =
         `${convertTemperature(day.low, unit)}°`;
       getRequiredElement<HTMLElement>(row, ".weekly-high").textContent =
@@ -97,10 +73,7 @@ export function createForecastUi(
   }
 
   function updateWeeklyTemperatureBars(weatherData: WeatherData): void {
-    const allTemperatures = weatherData.weekly.flatMap((day) => [
-      day.high,
-      day.low,
-    ]);
+    const allTemperatures = weatherData.weekly.flatMap((day) => [day.high, day.low]);
     const minTemperature = Math.min(...allTemperatures);
     const maxTemperature = Math.max(...allTemperatures);
     const temperatureRange = maxTemperature - minTemperature;
@@ -112,13 +85,8 @@ export function createForecastUi(
 
       const bar = getRequiredElement<HTMLElement>(row, ".temperature-bar span");
       const left =
-        temperatureRange === 0
-          ? 50
-          : ((day.low - minTemperature) / temperatureRange) * 100;
-      const width =
-        temperatureRange === 0
-          ? 4
-          : ((day.high - day.low) / temperatureRange) * 100;
+        temperatureRange === 0 ? 50 : ((day.low - minTemperature) / temperatureRange) * 100;
+      const width = temperatureRange === 0 ? 4 : ((day.high - day.low) / temperatureRange) * 100;
 
       if (day.high === day.low) {
         bar.style.left = `calc(${left}% - 2px)`;
@@ -146,9 +114,7 @@ export function createForecastUi(
 
     humidity.innerHTML = `${metrics.humidity}<span>%</span>`;
     windSpeed.innerHTML = `${Math.round(metrics.windSpeed)} <span>km/h</span>`;
-    uvIndex.innerHTML = hasUv
-      ? `${metrics.uvIndex?.toFixed(1)} <span>/ 11</span>`
-      : "--";
+    uvIndex.innerHTML = hasUv ? `${metrics.uvIndex?.toFixed(1)} <span>/ 11</span>` : "--";
     visibility.innerHTML = hasVisibility
       ? `${Math.round(metrics.visibility ?? 0)} <span>km</span>`
       : "--";
@@ -229,8 +195,7 @@ function getTemperatureColor(
   const coldColor = { r: 119, g: 168, b: 239 };
   const hotColor = { r: 231, g: 189, b: 130 };
   const range = maxTemperature - minTemperature;
-  const ratio =
-    range === 0 ? 0.5 : (temperature - minTemperature) / range;
+  const ratio = range === 0 ? 0.5 : (temperature - minTemperature) / range;
   const r = Math.round(coldColor.r + (hotColor.r - coldColor.r) * ratio);
   const g = Math.round(coldColor.g + (hotColor.g - coldColor.g) * ratio);
   const b = Math.round(coldColor.b + (hotColor.b - coldColor.b) * ratio);
@@ -238,17 +203,11 @@ function getTemperatureColor(
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-function getElements<T extends Element>(
-  documentRoot: Document,
-  selector: string,
-): T[] {
+function getElements<T extends Element>(documentRoot: Document, selector: string): T[] {
   return Array.from(documentRoot.querySelectorAll<T>(selector));
 }
 
-function getRequiredElement<T extends Element>(
-  parent: Document | Element,
-  selector: string,
-): T {
+function getRequiredElement<T extends Element>(parent: Document | Element, selector: string): T {
   const element = parent.querySelector<T>(selector);
 
   if (!element) {

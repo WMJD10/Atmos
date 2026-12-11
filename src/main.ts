@@ -237,6 +237,14 @@ window.addEventListener("online", () => {
   void weatherController.loadCityWeather(weatherController.activeLocation);
 });
 
+window.addEventListener("load", () => {
+  if ("serviceWorker" in navigator) {
+    void navigator.serviceWorker.register("./sw.js").catch((error: unknown) => {
+      console.error("Service Worker registration failed:", error);
+    });
+  }
+});
+
 statusUi.showLoading();
 
 if (consumeStorageWarning()) {

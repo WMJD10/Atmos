@@ -1,10 +1,7 @@
-const CACHE_NAME = "atmos-static-v2.0";
+const CACHE_NAME = "atmos-static-v3.0";
 
 const APP_FILES = [
    "./index.html",
-   "./style.css",
-   "./JS/api.js",
-   "./JS/app.js",
    "./data/world-cities.csv"
 ];
 
@@ -44,27 +41,27 @@ self.addEventListener("fetch", (event) => {
    // Let external requests, including weather APIs and Fuse.js, use the network.
    if (requestUrl.origin !== self.location.origin) return;
 
-   event.respondWith(
-      (async () => {
-         const cache = await caches.open(CACHE_NAME);
-
-         try {
-            const networkResponse = await fetch(event.request);
-
-            if (networkResponse.ok) {
-               await cache.put(event.request, networkResponse.clone());
-            }
-
-            return networkResponse;
-         } catch (error) {
-            const cachedResponse = await cache.match(event.request);
-
-            if (cachedResponse) {
-               return cachedResponse;
-            }
-
-            throw error;
-         }
-      })()
-   );
+   event.respondWith(networkFirst(event.request));
 });
+
+async function networkFirst(request) {
+   const cache = await caches.open(CACHE_NAME);
+
+   try {
+      const networkResponse = await fetch(request);
+
+      if (networkResponse.ok) {
+         await cache.put(request, networkResponse.clone());
+      }
+
+      return networkResponse;
+   } catch (error) {
+      const cachedResponse = await cache.match(request);
+
+      if (cachedResponse) {
+         return cachedResponse;
+      }
+
+      throw error;
+   }
+}

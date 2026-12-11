@@ -156,7 +156,7 @@ export function createChartUi(documentRoot: Document = document): ChartUi {
   };
 }
 
-function getTrendPoints(trend: TrendPoint[]): ChartPoint[] {
+export function getTrendPoints(trend: TrendPoint[]): ChartPoint[] {
   const chartWidth = 640;
   const chartLeft = 30;
   const chartTop = 35;

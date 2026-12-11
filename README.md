@@ -16,7 +16,7 @@ Atmos is a responsive weather dashboard built with HTML, CSS, TypeScript, and va
 - **Responsive glass-style interface:** translucent cards sit above softly animated ambient gradients; layouts adapt to desktop, tablet, and mobile screens.
 - **Accessible account links:** the footer includes creator links to GitHub, Instagram, TikTok, Telegram, and WhatsApp.
 - **Offline resource caching:** a Service Worker caches core app files and the city database. Weather data still requires an internet connection.
-- **Search engine basics:** descriptive page metadata, a crawler access file, and a sitemap for the GitHub Pages URL.
+- **Search engine basics:** descriptive page metadata, a crawler access file, and a sitemap for `https://atmos.fwss.dev/`.
 
 Favorite cities and the selected location are saved in browser storage. If the browser blocks storage, the app keeps changes for the current page session and displays a notice; those changes will not survive closing the page.
 
@@ -104,7 +104,7 @@ Atmos/
 - `public/sw.js` — Service Worker installation, cache versioning, and network-first local resource handling.
 - `package.json` — Local development, type-checking, linting, formatting, and production build scripts.
 - `tsconfig.json` — TypeScript project references and strict compiler configuration.
-- `vite.config.ts` — Vite configuration, including the GitHub Pages base path.
+- `vite.config.ts` — Vite configuration with the root base path used by the custom domain.
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow.
 
 There is no legacy JavaScript application folder: startup weather is fetched from the API rather than initialized from mock values.

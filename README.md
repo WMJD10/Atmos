@@ -92,6 +92,10 @@ There is no `data.js`: startup weather is fetched from the API rather than initi
 
 Requirements: Node.js, npm, and a modern browser. No API key is required.
 
+### Local tool versions
+
+Development tools are installed locally for this project. Atmos uses TypeScript 5.9.x because the current `typescript-eslint` parser supports TypeScript versions below 6.1. The global TypeScript installation does not control the versions used by the project's npm scripts.
+
 1. Clone or download this repository.
 2. Open the project folder in an editor.
 3. Install the local development dependencies with `npm install`.
